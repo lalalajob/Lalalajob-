@@ -3,44 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LA LA LA JOB</title>
+<title>LA LA LA JOB - Une compétence, une opportunité, un revenu</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0a1a3a;color:#fff}
-.home{max-width:480px;margin:0 auto;padding:18px 14px 30px}
-.logo{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center}
+body{background:#0a1a3a;color:#fff;min-height:100vh}
+.home{width:100%;max-width:480px;margin:0 auto;padding:24px 16px 40px}
+.top{font-size:10px;letter-spacing:2px;text-align:center;color:#8ea6d8;font-weight:700;margin-bottom:10px}
+.logo{font-size:clamp(30px,8.5vw,40px);font-weight:900;letter-spacing:1px;text-align:center;line-height:1.05;text-shadow:0 4px 20px #0005}
 .logo b{color:#ffd700}.logo span{color:#ff5a3c}
-.slogan{text-align:center;color:#dbe6ff;font-size:13px;margin:4px 0 14px}
-.badges{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
-.badges div{background:#12295e;border:1px solid #2a4a8a;padding:7px 10px;border-radius:20px;font-size:12px}
-.tabs{display:flex;background:#0f2350;border-radius:12px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;color:#cbd8ff;padding:10px;border-radius:9px;font-weight:700;cursor:pointer}
-.tabs button.on{background:#fff;color:#0a1a3a}
-.card{background:#12295e;border:1px solid #2a4a8a;border-radius:16px;padding:16px}
-.card h3{font-size:18px;margin-bottom:4px}.card p{font-size:12px;color:#cbd8ff;margin-bottom:12px}
-label{font-size:12px;color:#cbd8ff;display:block;margin:10px 0 4px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a4a8a;background:#0a1a3a;color:#fff;outline:none}
+.slogan{text-align:center;color:#fff;font-size:clamp(13px,3.8vw,15px);margin:10px 0 4px;font-weight:700}
+.sub{text-align:center;color:#cbd8ff;font-size:12px;margin-bottom:16px;line-height:1.5}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.badges div{background:#12295e;border:1px solid #2a4a8a;padding:8px 12px;border-radius:20px;font-size:12px;box-shadow:0 4px 12px #0003}
+.tabs{display:flex;background:#0f2350;border-radius:14px;padding:5px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;color:#cbd8ff;padding:12px 6px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.tabs button.on{background:#fff;color:#0a1a3a;box-shadow:0 4px 12px #0004}
+.card{background:linear-gradient(180deg,#162e66,#12295e);border:1px solid #2a4a8a;border-radius:20px;padding:20px;box-shadow:0 12px 32px #0004}
+.card h3{font-size:19px;margin-bottom:5px}.card p{font-size:12.5px;color:#cbd8ff;margin-bottom:12px;line-height:1.5}
+label{font-size:12px;color:#cbd8ff;display:block;margin:12px 0 5px;font-weight:700}
+input,select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #2a4a8a;background:#0a1a3a;color:#fff;outline:none;font-size:15px}
+input:focus,select:focus{border-color:#ffd700;box-shadow:0 0 0 3px #ffd70033}
 input::placeholder{color:#8ea6d8}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.btn{width:100%;border:0;border-radius:12px;padding:13px;font-weight:900;cursor:pointer;margin-top:14px;font-size:15px}
-.btn-y{background:#ffd700;color:#111}.btn-w{background:#fff;color:#111}.btn-o{background:#ff5a3c;color:#fff}
-.small{font-size:11px;color:#9db4e6;text-align:center;margin-top:10px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;cursor:pointer;margin-top:16px;font-size:15px}
+.btn:active{transform:scale(.97)}
+.btn-y{background:linear-gradient(180deg,#ffe14d,#ffd700);color:#111;box-shadow:0 6px 16px #ffd70044}
+.btn-o{background:linear-gradient(180deg,#ff6a4d,#ff5a3c);color:#fff;box-shadow:0 6px 16px #ff5a3c44}
+.small{font-size:11px;color:#9db4e6;text-align:center;margin-top:12px;line-height:1.5}
+.trust{display:flex;gap:8px;margin-top:16px}
+.trust div{flex:1;background:#12295e;border:1px solid #2a4a8a;border-radius:14px;padding:10px;text-align:center;font-size:11px;line-height:1.4}
+.trust b{display:block;font-size:13px;color:#ffd700;margin-bottom:2px}
 .hide{display:none}
 .dash{max-width:520px;margin:0 auto;padding:16px;background:#f2f4f8;color:#111;min-height:100vh}
-.dash-head{background:#0a1a3a;color:#fff;border-radius:16px;padding:16px}
-.dash-head h2{font-size:20px}.dash-head p{font-size:12px;color:#cbd8ff}
+.dash-head{background:#0a1a3a;color:#fff;border-radius:18px;padding:18px}
+.dash-head h2{font-size:20px}.dash-head p{font-size:12px;color:#cbd8ff;margin-top:4px;line-height:1.4}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.tile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001}
+.tile{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px #0001}
 .tile b{font-size:14px}.tile p{font-size:12px;color:#666;margin-top:4px}
-.big{grid-column:span 2;background:#0a1a3a;color:#fff}
-.big p{color:#cbd8ff}
+.big{grid-column:span 2;background:#0a1a3a;color:#fff}.big p{color:#cbd8ff}
+@media(max-width:360px){.row{flex-direction:column}.tabs button{font-size:12px}.card{padding:16px}}
 </style>
 </head>
 <body>
 <div class="home" id="home">
+<div class="top">PLATEFORME PROFESSIONNELLE • AFRIQUE</div>
 <div class="logo">LA LA <b>LA</b> <span>JOB</span></div>
 <div class="slogan">Une compétence, une opportunité, un revenu.</div>
-<div class="badges"><div>🌍 11 pays d'Afrique</div><div>🔒 Sécurisé</div></div>
+<div class="sub">Trouve un travail, recrute un talent, gagne un revenu.<br>Simple, rapide et sécurisé.</div>
+<div class="badges"><div>🌍 11 pays d'Afrique</div><div>🔒 100% Sécurisé</div><div>⭐ Professionnel</div></div>
 <div class="tabs">
 <button id="t1" class="on" onclick="tab('login')">Connexion</button>
 <button id="t2" onclick="tab('reg')">Inscription</button>
@@ -69,6 +79,7 @@ input::placeholder{color:#8ea6d8}
 <label>Mot de passe maître</label><input type="password" value="zeh123">
 <button class="btn btn-y" onclick="loginOwner()">Entrer dans mon espace →</button>
 </div>
+<div class="trust"><div><b>11 Pays</b>Cameroun + 10 autres</div><div><b>24h/24</b>Toujours ouvert</div><div><b>Sécurisé</b>Paiement protégé</div></div>
 </div>
 <div class="dash hide" id="d-cher">
 <div class="dash-head"><h2>👋 Bienvenue, Chercheur</h2><p>Trouve un travail près de chez toi à Kribi.</p></div>
