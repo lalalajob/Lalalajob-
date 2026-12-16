@@ -1,102 +1,201 @@
-
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LA LA LA JOB - Un Travail Pour Toute l'Afrique</title>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA LA LA JOB - Un travail pour toute l'Afrique</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
-header{background:#facc15;color:#111;padding:16px;text-align:center}header h1{margin:0;font-size:28px}header p{margin:4px 0 0;font-weight:700}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#1e293b;padding:10px}button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:#facc15;color:#111}button.sec{background:#334155;color:#fff}.card{background:#1e293b;margin:12px;padding:16px;border-radius:14px}.card h2{margin-top:0;color:#facc15}input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:0}label{font-size:13px;color:#cbd5e1}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:800;color:#facc15}.ok{background:#14532d;padding:10px;border-radius:10px}.warn{background:#713f12;padding:10px;border-radius:10px}.item{background:#0f172a;padding:12px;border-radius:10px;margin:8px 0}.hidden{display:none}.gold{color:#facc15}.small{font-size:12px;color:#94a3b8}
-</style></head><body>
-<header><h1>💼 LA LA LA JOB</h1><p>UN TRAVAIL POUR TOUTE L'AFRIQUE</p><p class="small" style="color:#111">Une compétence, une opportunité, un revenu</p></header>
-<nav>
-<button onclick="show('home')">🏠 Accueil</button>
-<button onclick="show('auth')">👤 Connexion / Inscription</button>
-<button onclick="show('partner')">🤝 Partenaire</button>
-<button onclick="show('owner')">👑 Propriétaire</button>
-<button class="sec" onclick="logout()">Déconnexion</button>
-</nav>
-<div id="home" class="card">
-<h2>Bienvenue sur LA LA LA JOB</h2>
-<p id="welcomeMsg">Bienvenue dans la famille LA LA LA JOB !</p>
-<div class="row"><div class="card" style="margin:0"><div>Abonnement</div><div class="big" id="priceLabel">1 800 FCFA / 12 mois</div></div>
-<div class="card" style="margin:0"><div>Parrainage Partenaire</div><div class="big">7 000 FCFA / 20 abonnements</div></div></div>
-<h2>🔍 Offres récentes</h2><div id="offersList"></div>
-<h2>📝 Publier une offre</h2>
-<input id="oTitle" placeholder="Titre : Ex: Ménage, Coiffure...">
-<input id="oCat" placeholder="Catégorie">
-<select id="oCountry"></select>
-<input id="oPrice" placeholder="Salaire / Prix en FCFA">
-<textarea id="oDesc" placeholder="Description de l'offre"></textarea>
-<button onclick="addOffer()">Publier l'offre</button>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f2f4f8;color:#0A1931;padding-bottom:20px}
+header{background:#0A1931;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px;color:#FFC107;letter-spacing:1px}
+header p{font-size:11px;opacity:.9}
+.card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{font-size:19px;margin-bottom:6px} h3{font-size:16px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#0A1931;color:#fff;font-weight:bold;font-size:15px;margin-top:8px;cursor:pointer}
+.btn-gold{background:#FFC107;color:#0A1931} .btn-green{background:#25D366;color:#fff} .btn-red{background:#e53935} .btn-outline{background:#fff;color:#0A1931;border:1px solid #0A1931}
+.small{font-size:13px;color:#555;line-height:1.5} .hidden{display:none}
+.badge{display:inline-block;background:#FFC107;color:#0A1931;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+/* DASHBOARDS */
+.dash-head{background:#0A1931;color:#fff;margin:12px;padding:20px;border-radius:20px}
+.dash-head h2{font-size:22px} .dash-head p{font-size:13px;opacity:.9;margin-top:4px}
+.dash-head .hello{color:#FFC107;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px}
+.tile{background:#fff;padding:16px;border-radius:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07);cursor:pointer}
+.tile b{display:block;font-size:14px;margin-top:6px}
+.tile span{font-size:12px;color:#666}
+.tile .icon{font-size:28px}
+.stat{background:#0A1931;color:#fff;border-radius:16px;padding:16px;margin:12px}
+.stat b{font-size:24px;color:#FFC107}
+.owner-head{background:linear-gradient(135deg,#0A1931,#1a3a6a);color:#fff;margin:12px;padding:22px;border-radius:22px}
+.owner-head h2{font-size:23px} .owner-head p{color:#FFC107;margin-top:6px;font-size:14px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px}
+.kpi div{background:#fff;padding:14px;border-radius:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.kpi b{font-size:20px;display:block;color:#0A1931} .kpi span{font-size:12px;color:#666}
+.row{display:flex;gap:10px;margin:12px} .row button{flex:1}
+.job{border-left:4px solid #FFC107}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}
+nav button{background:none;color:#0A1931;padding:10px 2px;font-size:12px;border-radius:0;margin:0}
+nav button.active{color:#FFC107}
+</style>
+</head>
+<body>
+<header><h1>LA LA LA JOB</h1><p>UN TRAVAIL POUR TOUTE L'AFRIQUE</p><p style="color:#FFC107">Une compétence, une opportunité, un revenu.</p></header>
+
+<!-- ACCUEIL -->
+<div id="screen-home">
+<div class="card"><h2>Bienvenue 👋</h2><p class="small" id="welcomeMsg">Bienvenue dans LA LA LA JOB ! ❤️ Félicitations pour ton inscription ! Ton talent a de la valeur et ton avenir mérite des opportunités. Continue d'avancer, crois en tes capacités.</p>
+<p style="margin-top:12px"><b>Tu es qui ?</b></p>
+<button onclick="show('screen-register');setRole('chercheur')">Je cherche un travail</button>
+<button class="btn-gold" onclick="show('screen-register');setRole('recruteur')">Je suis Recruteur</button>
+<button class="btn-green" onclick="show('screen-register');setRole('partenaire')">Je suis Partenaire</button>
+<button class="btn-outline" onclick="show('screen-login')">J'ai déjà un compte - Se connecter</button>
 </div>
-<div id="auth" class="card hidden">
-<h2>👤 Chercheur / Recruteur</h2>
-<label>Je suis :</label><select id="role"><option value="chercheur">Chercheur d'emploi</option><option value="recruteur">Recruteur</option></select>
-<input id="uName" placeholder="Nom complet">
-<input id="uPhone" placeholder="Téléphone / Email">
-<input id="uPass" type="password" placeholder="Mot de passe">
-<input id="uSkills" placeholder="Tes compétences">
-<select id="uCountry"></select>
-<input id="uParrain" placeholder="Code parrain (optionnel)">
+<div class="card"><h2>🔍 Offres récentes</h2><div id="homeJobs"></div></div>
+<div class="card"><h2>💰 Abonnement</h2><p><b id="priceLabel">1 800 FCFA</b> / 12 mois</p><p class="small">MTN Mobile Money • Orange Money. Paiement validé uniquement après vérification réelle.</p><button class="btn-gold" onclick="show('screen-sub')">Prendre l'abonnement</button></div>
+</div>
+
+<!-- INSCRIPTION -->
+<div id="screen-register" class="hidden"><div class="card"><h2>📝 Créer un compte</h2>
+<select id="regRole"><option value="chercheur">Chercheur d'emploi</option><option value="recruteur">Recruteur</option><option value="partenaire">Partenaire</option><option value="proprietaire">Propriétaire</option></select>
+<input id="regName" placeholder="Nom complet">
+<input id="regPhone" placeholder="Téléphone ex: 690779653">
+<select id="regCountry"><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Gabon</option><option>Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Niger</option><option>Liberia</option></select>
+<input id="regCity" placeholder="Ville">
+<input id="regSkill" placeholder="Compétences ex: Ménage, Cuisine, Maçonnerie">
+<input id="regPass" type="password" placeholder="Mot de passe">
+<input id="regRef" placeholder="Code parrain (optionnel)">
 <button onclick="register()">Créer mon compte</button>
-<hr><input id="lPhone" placeholder="Téléphone / Email"><input id="lPass" type="password" placeholder="Mot de passe">
+<p class="small" id="regMsg"></p><button class="btn-outline" onclick="show('screen-home')">← Retour</button></div></div>
+
+<!-- CONNEXION -->
+<div id="screen-login" class="hidden"><div class="card"><h2>🔐 Connexion</h2>
+<input id="logPhone" placeholder="Téléphone"><input id="logPass" type="password" placeholder="Mot de passe">
 <button onclick="login()">Se connecter</button>
-<div id="authMsg"></div>
-<div id="mySpace" class="hidden"><h3>Mon espace</h3><div id="myInfo"></div><div id="subBox"></div>
-<h3>Payer abonnement - 1 800 FCFA / 12 mois</h3>
-<select id="payMethod"><option>MTN Mobile Money</option><option>Orange Money</option></select>
-<input id="payPhone" placeholder="Numéro MTN / Orange">
-<button onclick="paySub()">J'ai payé - Demander validation</button>
-</div></div>
-<div id="partner" class="card hidden">
-<h2>🤝 Espace Partenaire</h2>
-<input id="pName" placeholder="Nom partenaire"><input id="pPhone" placeholder="Téléphone / Email"><input id="pPass" type="password" placeholder="Mot de passe">
-<button onclick="registerPartner()">Créer compte Partenaire</button>
-<hr><input id="plPhone" placeholder="Téléphone / Email"><input id="plPass" type="password" placeholder="Mot de passe">
-<button onclick="loginPartner()">Entrer Espace Partenaire</button>
-<div id="partnerSpace" class="hidden"><h3>Mon tableau Partenaire</h3><div id="partnerInfo"></div>
-<p>Ton code parrain : <b class="gold" id="myCode"></b></p>
-<p>Abonnements validés : <b class="gold" id="myCount">0</b> / 20</p>
-<p>Commission : <b class="gold" id="myComm">0 FCFA</b></p>
-<p>Prochaine commission dans : <b id="myNext"></b> abonnements</p>
-<h4>Historique de mes filleuls</h4><div id="myFilleuls"></div></div>
-<div id="partnerMsg"></div></div>
-<div id="owner" class="card hidden">
-<h2>👑 Espace Propriétaire - Contrôle Total</h2>
-<div id="ownerLogin"><input id="aUser" placeholder="Identifiant Propriétaire" value="admin"><input id="aPass" type="password" placeholder="Mot de passe" value="admin123"><button onclick="loginOwner()">Entrer - Je suis le Propriétaire</button></div>
-<div id="ownerSpace" class="hidden">
-<div class="row"><div class="item">👥 Membres<br><b class="gold" id="stMembers">0</b></div><div class="item">📝 Offres<br><b class="gold" id="stOffers">0</b></div><div class="item">💰 Revenus<br><b class="gold" id="stRev">0 FCFA</b></div><div class="item">🤝 Commissions<br><b class="gold" id="stComm">0 FCFA</b></div></div>
-<h3>⚙️ Paramètres (tu peux tout modifier)</h3>
-<label>Message de bienvenue</label><textarea id="setWelcome"></textarea>
-<label>Tarif abonnement (FCFA)</label><input id="setPrice" type="number">
-<label>Pays disponibles (séparés par ,)</label><input id="setCountries">
-<button onclick="saveSettings()">Enregistrer mes modifications</button>
-<h3>💳 Paiements à valider</h3><div id="payList"></div>
-<h3>👥 Tous les membres</h3><div id="allMembers"></div>
-<h3>📝 Toutes les offres</h3><div id="allOffers"></div>
-<h3>🤝 Partenaires & Commissions</h3><div id="allPartners"></div>
-</div></div>
+<p class="small">Compte Propriétaire test : téléphone <b>zeh</b> / mot de passe <b>zeh123</b><br>Compte Admin test : <b>admin</b> / <b>admin123</b></p>
+<p class="small" id="logMsg"></p><button class="btn-outline" onclick="show('screen-home')">← Retour</button></div></div>
+
+<!-- DASH CHERCHEUR -->
+<div id="dash-chercheur" class="hidden">
+<div class="dash-head"><span class="hello">👋 Bonjour, <b id="cName"></b></span><h2>Mon Espace Chercheur</h2><p>Trouvez un emploi, réalisez vos rêves !</p></div>
+<div class="grid">
+<div class="tile" onclick="show('screen-my')"><div class="icon">👤</div><b>Mon Profil</b><span>Voir et modifier</span></div>
+<div class="tile" onclick="show('screen-jobs')"><div class="icon">🔍</div><b>Rechercher un emploi</b><span>Explorer les offres</span></div>
+<div class="tile" onclick="show('screen-my')"><div class="icon">📄</div><b>Mes candidatures</b><span id="cApps">0 candidatures</span></div>
+<div class="tile" onclick="show('screen-jobs')"><div class="icon">⭐</div><b>Offres recommandées</b><span>Pour vous</span></div>
+</div>
+<div class="card"><h2>📊 Mon suivi</h2><div id="cSuivi"></div><button class="btn-gold" onclick="show('screen-jobs')">Voir les offres</button></div>
+<div class="card"><h2>🔍 Offres pour toi</h2><div id="cJobs"></div></div>
+</div>
+
+<!-- DASH RECRUTEUR -->
+<div id="dash-recruteur" class="hidden">
+<div class="dash-head"><span class="hello">🏢 Mon Entreprise</span><h2>Bonjour, <span id="rName"></span></h2><p>Recrutez les meilleurs talents</p></div>
+<div class="grid">
+<div class="tile" onclick="show('screen-publish')"><div class="icon">➕</div><b>Publier une offre</b><span>Nouvelle annonce</span></div>
+<div class="tile" onclick="show('screen-my')"><div class="icon">💼</div><b>Mes offres</b><span id="rJobsCount">0 offres</span></div>
+<div class="tile" onclick="show('screen-my')"><div class="icon">👥</div><b>Candidats</b><span id="rCands">0 candidats</span></div>
+<div class="tile" onclick="show('screen-my')"><div class="icon">📊</div><b>Mes statistiques</b><span>Performance</span></div>
+</div>
+<div class="card"><h2>➕ Publier rapidement</h2><button class="btn-gold" onclick="show('screen-publish')">Publier une offre</button></div>
+<div class="card"><h2>Mes annonces / Candidats</h2><div id="rJobs"></div></div>
+</div>
+
+<!-- DASH PARTENAIRE -->
+<div id="dash-partenaire" class="hidden">
+<div class="dash-head"><span class="hello">🤝 Espace Partenaire</span><h2>Bonjour, <span id="pName"></span></h2><p>Parrainez, partagez, gagnez ensemble !</p></div>
+<div class="stat"><span>Mon solde</span><br><b id="pSolde">0 FCFA</b><p class="small" style="color:#fff">Commissions : 7 000 FCFA / 20 abonnements validés</p></div>
+<div class="grid">
+<div class="tile"><div class="icon">🔗</div><b>Mon Code</b><span id="pCode">LLJ...</span></div>
+<div class="tile"><div class="icon">👥</div><b>Mes filleuls</b><span id="pFilleuls">0 filleuls</span></div>
+<div class="tile"><div class="icon">✅</div><b>Validés</b><span id="pValid">0 validés</span></div>
+<div class="tile"><div class="icon">💰</div><b>Gains</b><span id="pGains">0 FCFA</span></div>
+</div>
+<div class="card"><h2>🔗 Mon lien de parrainage</h2><p class="small" id="pLink"></p><button class="btn-green" onclick="copyRef()">Copier mon lien</button></div>
+<div class="card"><h2>Historique commissions</h2><div id="pHist"></div><button class="btn-gold" onclick="show('screen-sub')">Prendre l'abonnement</button></div>
+</div>
+
+<!-- DASH PROPRIETAIRE -->
+<div id="dash-proprietaire" class="hidden">
+<div class="owner-head"><span style="font-size:13px">👑 Espace Propriétaire • Compte Propriétaire</span><h2>Bienvenue, <span id="oName">Zeh Mebenga</span></h2><p>Ensemble, bâtissons un avenir meilleur !</p><p style="color:#fff;font-size:13px;opacity:.9">Gérez votre plateforme, suivez vos revenus et votre communauté en temps réel.</p></div>
+<div class="kpi">
+<div><b id="oUsers">0</b><span>Membres actifs</span></div>
+<div><b id="oJobs">0</b><span>Offres publiées</span></div>
+<div><b id="oPays">0</b><span>Paiements en attente</span></div>
+<div><b id="oRev">0 FCFA</b><span>Revenus totaux</span></div>
+</div>
+<div class="card"><h2>⚙️ Gestion</h2><div class="row"><button onclick="show('screen-admin')">👥 Utilisateurs</button><button class="btn-gold" onclick="show('screen-admin')">💰 Paiements</button></div><div class="row"><button onclick="show('screen-jobs')">💼 Offres</button><button onclick="show('screen-admin')">🛡️ Modération</button></div></div>
+<div class="card"><h2>📊 Tableau de bord</h2><p class="small" id="oStats"></p><h3>⚙️ Paramètres</h3><label class="small">Prix abonnement (FCFA)</label><input id="setPrice" value="1800"><label class="small">Message de bienvenue</label><textarea id="setWelcome"></textarea><button class="btn-gold" onclick="saveSettings()">Enregistrer</button></div>
+<div class="card"><h2>🕒 Activité récente</h2><div id="oActivity"></div></div>
+<div class="card"><h2>👥 Membres</h2><div id="oUsersList"></div></div>
+</div>
+
+<!-- OFFRES / RECHERCHE -->
+<div id="screen-jobs" class="hidden"><div class="card"><h2>🔍 Rechercher</h2><input id="searchText" placeholder="Rechercher..." oninput="renderJobs()"><select id="searchCountry" onchange="renderJobs()"><option value="">Tous pays</option><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Gabon</option><option>Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Niger</option><option>Liberia</option></select><input id="searchCity" placeholder="Ville" oninput="renderJobs()"></div><div id="jobsList"></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
+
+<!-- MON ESPACE / CANDIDATURES -->
+<div id="screen-my" class="hidden"><div class="card"><h2>👤 Mon espace</h2><div id="myInfo"></div><h3>Mes candidatures</h3><div id="myApps"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
+
+<!-- PUBLIER OFFRE -->
+<div id="screen-publish" class="hidden"><div class="card"><h2>➕ Publier une offre</h2><input id="jobTitle" placeholder="Titre ex: Femme de ménage"><input id="jobCat" placeholder="Catégorie ex: Ménage"><input id="jobPay" placeholder="Rémunération ex: 50 000 FCFA / mois"><input id="jobCity2" placeholder="Ville"><select id="jobCountry2"><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Gabon</option><option>Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Niger</option><option>Liberia</option></select><textarea id="jobDesc" placeholder="Description"></textarea><button onclick="postJob()">Publier</button></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
+
+<!-- ABONNEMENT -->
+<div id="screen-sub" class="hidden"><div class="card"><h2>💰 Abonnement 12 mois</h2><p>Prix : <b id="priceLabel2">1 800 FCFA</b></p><select id="payMethod"><option>MTN Mobile Money</option><option>Orange Money</option></select><input id="payPhone" placeholder="Numéro Mobile Money"><button class="btn-gold" onclick="paySub()">Je demande la validation</button><p class="small">⚠️ Ton paiement restera "En attente" jusqu'à validation par l'admin après vérification MTN / Orange.</p><div id="subHistory"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
+
+<!-- ADMIN -->
+<div id="screen-admin" class="hidden"><div class="card"><h2>🛡️ Admin - Tableau de bord</h2><p class="small" id="adminStats"></p><h3>Membres</h3><div id="adminUsers"></div><h3>Paiements à valider</h3><div id="adminPays"></div><h3>Offres</h3><div id="adminJobs"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
+
+<nav id="bottomNav" class="hidden">
+<button onclick="show('screen-home')" class="active">🏠 Accueil</button>
+<button onclick="show('screen-jobs')">💼 Offres</button>
+<button onclick="goDash()">👤 Mon espace</button>
+<button onclick="show('screen-sub')">💰 Abonnement</button>
+<button onclick="logout()">🚪 Sortir</button>
+</nav>
+
 <script>
-let DB=JSON.parse(localStorage.getItem('lalala_v2')||'{}');
-if(!DB.users)DB={users:[],partners:[],offers:[],settings:{welcome:"Bienvenue dans la famille LA LA LA JOB ! Tu es important pour nous. Ici, ta compétence devient ton revenu. Nous croyons en toi, vas plus loin !",price:1800,countries:["Cameroun","Côte d'Ivoire","Sénégal","Gabon","Mali","Bénin","Togo","Congo","RDC","Guinée"]}};
-let cur=null,curP=null;
-function save(){localStorage.setItem('lalala_v2',JSON.stringify(DB));render();}
-function show(id){['home','auth','partner','owner'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function fillCountries(){let h=DB.settings.countries.map(c=>`<option>${c}</option>`).join('');document.getElementById('oCountry').innerHTML=h;document.getElementById('uCountry').innerHTML=h;document.getElementById('setCountries').value=DB.settings.countries.join(', ');document.getElementById('setWelcome').value=DB.settings.welcome;document.getElementById('setPrice').value=DB.settings.price;document.getElementById('welcomeMsg').innerText=DB.settings.welcome;document.getElementById('priceLabel').innerText=DB.settings.price+' FCFA / 12 mois';}
-function register(){let u={name:uName.value,phone:uPhone.value,pass:uPass.value,role:role.value,skills:uSkills.value,country:uCountry.value,parrain:uParrain.value||'',sub:'non-payé',payStatus:'aucun',date:new Date().toLocaleDateString()};if(!u.name||!u.phone||!u.pass)return alert('Remplis tout');DB.users.push(u);save();authMsg.innerHTML='<div class="ok">🎉 '+DB.settings.welcome+'</div>';cur=u;showMy();}
-function login(){let u=DB.users.find(x=>x.phone==lPhone.value&&x.pass==lPass.value);if(!u)return alert('Compte introuvable');cur=u;showMy();}
-function showMy(){if(!cur)return;mySpace.classList.remove('hidden');myInfo.innerHTML=`<b>${cur.name}</b> - ${cur.role} - ${cur.country}<br>Compétences: ${cur.skills}<br>Abonnement: <b>${cur.sub}</b> - Paiement: ${cur.payStatus}`;subBox.innerHTML=cur.sub=='actif'?'<div class="ok">✅ Abonnement actif 12 mois</div>':'<div class="warn">⏳ Abonnement non actif - Paie 1 800 FCFA</div>';}
-function paySub(){if(!cur)return alert('Connecte-toi d’abord');cur.payStatus='en-attente';cur.payMethod=payMethod.value;cur.payPhone=payPhone.value;save();showMy();alert('Demande envoyée ! Le Propriétaire va vérifier.');}
-function registerPartner(){let p={name:pName.value,phone:pPhone.value,pass:pPass.value,code:'LLJ'+Math.floor(1000+Math.random()*9000),count:0};if(!p.name||!p.phone)return alert('Remplis tout');DB.partners.push(p);save();partnerMsg.innerHTML='<div class="ok">Bienvenue Partenaire ! Ton code : '+p.code+'</div>';}
-function loginPartner(){let p=DB.partners.find(x=>x.phone==plPhone.value&&x.pass==plPass.value);if(!p)return alert('Partenaire introuvable');curP=p;partnerSpace.classList.remove('hidden');let fils=DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif');p.count=fils.length;save();myCode.innerText=p.code;myCount.innerText=p.count;myComm.innerText=Math.floor(p.count/20)*7000+' FCFA';myNext.innerText=20-(p.count%20);myFilleuls.innerHTML=fils.map(f=>`<div class="item">${f.name} - ${f.country} - ${f.sub}</div>`).join('')||'Aucun filleul validé';partnerInfo.innerHTML=`<b>${p.name}</b> - ${p.phone}`;}
-function loginOwner(){if(aUser.value=='admin'&&aPass.value=='admin123'){ownerSpace.classList.remove('hidden');renderOwner();}else alert('Accès refusé');}
-function addOffer(){let o={title:oTitle.value,cat:oCat.value,country:oCountry.value,price:oPrice.value,desc:oDesc.value,date:new Date().toLocaleDateString()};if(!o.title)return alert('Titre requis');DB.offers.push(o);save();alert('Offre publiée !');}
-function saveSettings(){DB.settings.welcome=setWelcome.value;DB.settings.price=parseInt(setPrice.value)||1800;DB.settings.countries=setCountries.value.split(',').map(s=>s.trim()).filter(Boolean);save();fillCountries();alert('Modifications enregistrées !');}
-function render(){fillCountries();offersList.innerHTML=DB.offers.map(o=>`<div class="item"><b>${o.title}</b> - ${o.cat} - ${o.country}<br>${o.desc}<br><b class="gold">${o.price} FCFA</b></div>`).join('')||'Aucune offre pour le moment.';}
-function renderOwner(){stMembers.innerText=DB.users.length+DB.partners.length;stOffers.innerText=DB.offers.length;stRev.innerText=DB.users.filter(u=>u.sub=='actif').length*DB.settings.price+' FCFA';stComm.innerText=DB.partners.reduce((a,p)=>a+Math.floor(DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif').length/20)*7000,0)+' FCFA';payList.innerHTML=DB.users.filter(u=>u.payStatus=='en-attente').map(u=>`<div class="item">${u.name} - ${u.payMethod} - ${u.payPhone} <button onclick="validatePay('${u.phone}')">✅ Valider</button></div>`).join('')||'Aucun paiement en attente';allMembers.innerHTML=DB.users.map(u=>`<div class="item">${u.name} - ${u.role} - ${u.country} - ${u.sub} <button class="sec" onclick="delUser('${u.phone}')">Supprimer</button></div>`).join('')||'Aucun membre';allOffers.innerHTML=DB.offers.map((o,i)=>`<div class="item">${o.title} - ${o.country} <button class="sec" onclick="delOffer(${i})">Supprimer</button></div>`).join('')||'Aucune offre';allPartners.innerHTML=DB.partners.map(p=>{let c=DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif').length;return `<div class="item">${p.name} - Code: ${p.code} - Validés: ${c} - Commission: ${Math.floor(c/20)*7000} FCFA</div>`}).join('')||'Aucun partenaire';}
-function validatePay(phone){let u=DB.users.find(x=>x.phone==phone);u.sub='actif';u.payStatus='validé';save();renderOwner();alert('Validé pour '+u.name);}
-function delUser(phone){DB.users=DB.users.filter(x=>x.phone!=phone);save();renderOwner();}
-function delOffer(i){DB.offers.splice(i,1);save();renderOwner();}
-function logout(){cur=null;curP=null;mySpace.classList.add('hidden');partnerSpace.classList.add('hidden');ownerSpace.classList.add('hidden');show('home');}
-render();
-</script></body></html>
+const SUPABASE_URL='https://ezhpvnevcddchcvcbhtf.supabase.co';
+const SUPABASE_KEY='sb_publishable_KSeTiq7C_xhkHAVt19jSlg__TBCKv0T';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let DB=JSON.parse(localStorage.getItem('lllj')||'{"users":[],"jobs":[],"apps":[],"subs":[],"settings":{"price":1800,"welcome":"Bienvenue dans LA LA LA JOB ! ❤️ Félicitations pour ton inscription ! Nous sommes heureux de t\'accueillir dans notre communauté. Ton talent a de la valeur et ton avenir mérite des opportunités. Continue d\'avancer, crois en tes capacités et donne le meilleur de toi-même. Tu as ta place parmi nous !"}}');
+let cur=JSON.parse(localStorage.getItem('lllj_cur')||'null');
+function save(){localStorage.setItem('lllj',JSON.stringify(DB));localStorage.setItem('lllj_cur',JSON.stringify(cur));}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'h'+h}
+function show(id){document.querySelectorAll('div[id^="screen-"],div[id^="dash-"]').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(cur) document.getElementById('bottomNav').classList.remove('hidden');renderAll();window.scrollTo(0,0)}
+function setRole(r){document.getElementById('regRole').value=r}
+function goDash(){if(!cur){show('screen-home');return}if(cur.role=='chercheur')show('dash-chercheur');else if(cur.role=='recruteur')show('dash-recruteur');else if(cur.role=='partenaire')show('dash-partenaire');else if(cur.role=='proprietaire'||cur.role=='admin')show('dash-proprietaire');else show('screen-home')}
+async function register(){
+let u={name:regName.value,phone:regPhone.value,country:regCountry.value,city:regCity.value,skill:regSkill.value,role:regRole.value,pass:hash(regPass.value),ref:regRef.value||'',mycode:'LLJ'+Math.floor(1000+Math.random()*9000),filleuls:0,created:new Date().toLocaleDateString(),active:true};
+if(!u.name||!u.phone||!u.pass){regMsg.textContent='Remplis nom, téléphone et mot de passe';return}
+if(DB.users.find(x=>x.phone==u.phone)){regMsg.textContent='Ce numéro existe déjà';return}
+DB.users.push(u);
+if(u.ref){let p=DB.users.find(x=>x.mycode==u.ref);if(p){p.filleuls++;checkCommission(p)}}
+save();cur=u;
+try{await supabaseClient.from('profiles').insert([{phone:u.phone,full_name:u.name,role:u.role,country:u.country,city:u.city,skills:u.skill,referral_code:u.mycode,referred_by:u.ref||null}]);}catch(e){console.log(e)}
+alert(DB.settings.welcome);goDash();
+}
+function checkCommission(p){let valid=Math.floor(p.filleuls/20);let already=DB.subs.filter(s=>s.partner==p.phone&&s.type=='commission').length;if(valid>already){DB.subs.push({partner:p.phone,type:'commission',amount:7000,status:'En attente',date:new Date().toLocaleDateString()});save()}}
+function login(){
+if(logPhone.value=='zeh'&&logPass.value=='zeh123'){cur={name:'Zeh Mebenga',phone:'zeh',role:'proprietaire',mycode:'LLJ-OWNER',filleuls:0,city:'Kribi',country:'Cameroun'};save();goDash();return}
+if(logPhone.value=='admin'&&logPass.value=='admin123'){cur={name:'Admin',phone:'admin',role:'proprietaire',mycode:'LLJ-ADMIN'};save();goDash();return}
+let u=DB.users.find(x=>x.phone==logPhone.value&&x.pass==hash(logPass.value));if(!u){logMsg.textContent='Numéro ou mot de passe incorrect';return}cur=u;goDash();
+}
+function logout(){cur=null;save();document.getElementById('bottomNav').classList.add('hidden');show('screen-home')}
+async function postJob(){if(!cur||(cur.role!='recruteur'&&cur.role!='proprietaire')){alert('Connecte-toi comme Recruteur');return}let j={id:Date.now(),title:jobTitle.value,cat:jobCat.value,pay:jobPay.value,city:jobCity2.value,country:jobCountry2.value,desc:jobDesc.value,by:cur.phone,byName:cur.name};DB.jobs.push(j);save();try{await supabaseClient.from('offers').insert([{title:j.title,category:j.cat,salary_text:j.pay,city:j.city,country:j.country,description:j.desc,recruiter_phone:j.by}]);}catch(e){}alert('Offre publiée !');renderAll();goDash()}
+function apply(id){if(!cur){alert('Connecte-toi d\'abord');show('screen-login');return}if(DB.apps.find(a=>a.job==id&&a.user==cur.phone)){alert('Tu as déjà postulé');return}DB.apps.push({job:id,user:cur.phone,name:cur.name,skill:cur.skill||'',date:new Date().toLocaleDateString()});save();alert('Candidature envoyée !')}
+function renderJobs(){
+let list=DB.jobs.filter(j=>(!searchCountry.value||j.country==searchCountry.value)&&(!searchCity.value||j.city.toLowerCase().includes(searchCity.value.toLowerCase()))&&(!searchText.value||(j.title+j.cat).toLowerCase().includes(searchText.value.toLowerCase())));
+if(DB.jobs.length==0){list=[{title:'Femme de ménage - Kribi',cat:'Ménage',pay:'60 000 FCFA / mois',city:'Kribi',country:'Cameroun',desc:'Ménage, cuisine, repassage. Famille sérieuse.',byName:'Exemple'}]}
+jobsList.innerHTML=list.map(j=>`<div class="card job"><b>${j.title}</b> <span class="badge">${j.cat||''}</span><p class="small">${j.city}, ${j.country} • ${j.pay||''} • Par ${j.byName||''}</p><p>${j.desc||''}</p><button onclick="apply(${j.id||0})">Postuler</button></div>`).join('');
+homeJobs.innerHTML=list.slice(0,3).map(j=>`<p>• <b>${j.title}</b> - ${j.city}, ${j.country} (${j.pay||''})</p>`).join('')||'<p class="small">Aucune offre pour le moment.</p>';
+if(document.getElementById('cJobs')) document.getElementById('cJobs').innerHTML=list.slice(0,3).map(j=>`<p>• <b>${j.title}</b> - ${j.city} (${j.pay||''}) <button style="width:auto;padding:6px 10px;font-size:12px" onclick="apply(${j.id||0})">Postuler</button></p>`).join('');
+}
+function renderAll(){
+document.getElementById('welcomeMsg').textContent=DB.settings.welcome;
+document.getElementById('priceLabel').textContent=DB.settings.price+' FCFA';document.getElementById('priceLabel2').textContent=DB.settings.price+' FCFA';renderJobs();
+if(!cur) return;
+document.getElementById('cName').textContent=cur.name;document.getElementById('rName').textContent=cur.name;document.getElementById('pName').textContent=cur.name;document.getElementById('oName').textContent=cur.name||'Zeh Mebenga';
+let myApps=DB.apps.filter(a=>a.user==cur.phone);document.getElementById('cApps').textContent=myApps.length+' candidatures';
+document.getElementById('cSuivi').innerHTML=`<p>• Candidatures envoyées : <b>${myApps.length}</b></p><p>• Profil : <b>${cur.skill||'À compléter'}</b></
