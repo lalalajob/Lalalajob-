@@ -1,1 +1,102 @@
 
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA LA LA JOB - Un Travail Pour Toute l'Afrique</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+header{background:#facc15;color:#111;padding:16px;text-align:center}header h1{margin:0;font-size:28px}header p{margin:4px 0 0;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#1e293b;padding:10px}button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:#facc15;color:#111}button.sec{background:#334155;color:#fff}.card{background:#1e293b;margin:12px;padding:16px;border-radius:14px}.card h2{margin-top:0;color:#facc15}input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:0}label{font-size:13px;color:#cbd5e1}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:800;color:#facc15}.ok{background:#14532d;padding:10px;border-radius:10px}.warn{background:#713f12;padding:10px;border-radius:10px}.item{background:#0f172a;padding:12px;border-radius:10px;margin:8px 0}.hidden{display:none}.gold{color:#facc15}.small{font-size:12px;color:#94a3b8}
+</style></head><body>
+<header><h1>💼 LA LA LA JOB</h1><p>UN TRAVAIL POUR TOUTE L'AFRIQUE</p><p class="small" style="color:#111">Une compétence, une opportunité, un revenu</p></header>
+<nav>
+<button onclick="show('home')">🏠 Accueil</button>
+<button onclick="show('auth')">👤 Connexion / Inscription</button>
+<button onclick="show('partner')">🤝 Partenaire</button>
+<button onclick="show('owner')">👑 Propriétaire</button>
+<button class="sec" onclick="logout()">Déconnexion</button>
+</nav>
+<div id="home" class="card">
+<h2>Bienvenue sur LA LA LA JOB</h2>
+<p id="welcomeMsg">Bienvenue dans la famille LA LA LA JOB !</p>
+<div class="row"><div class="card" style="margin:0"><div>Abonnement</div><div class="big" id="priceLabel">1 800 FCFA / 12 mois</div></div>
+<div class="card" style="margin:0"><div>Parrainage Partenaire</div><div class="big">7 000 FCFA / 20 abonnements</div></div></div>
+<h2>🔍 Offres récentes</h2><div id="offersList"></div>
+<h2>📝 Publier une offre</h2>
+<input id="oTitle" placeholder="Titre : Ex: Ménage, Coiffure...">
+<input id="oCat" placeholder="Catégorie">
+<select id="oCountry"></select>
+<input id="oPrice" placeholder="Salaire / Prix en FCFA">
+<textarea id="oDesc" placeholder="Description de l'offre"></textarea>
+<button onclick="addOffer()">Publier l'offre</button>
+</div>
+<div id="auth" class="card hidden">
+<h2>👤 Chercheur / Recruteur</h2>
+<label>Je suis :</label><select id="role"><option value="chercheur">Chercheur d'emploi</option><option value="recruteur">Recruteur</option></select>
+<input id="uName" placeholder="Nom complet">
+<input id="uPhone" placeholder="Téléphone / Email">
+<input id="uPass" type="password" placeholder="Mot de passe">
+<input id="uSkills" placeholder="Tes compétences">
+<select id="uCountry"></select>
+<input id="uParrain" placeholder="Code parrain (optionnel)">
+<button onclick="register()">Créer mon compte</button>
+<hr><input id="lPhone" placeholder="Téléphone / Email"><input id="lPass" type="password" placeholder="Mot de passe">
+<button onclick="login()">Se connecter</button>
+<div id="authMsg"></div>
+<div id="mySpace" class="hidden"><h3>Mon espace</h3><div id="myInfo"></div><div id="subBox"></div>
+<h3>Payer abonnement - 1 800 FCFA / 12 mois</h3>
+<select id="payMethod"><option>MTN Mobile Money</option><option>Orange Money</option></select>
+<input id="payPhone" placeholder="Numéro MTN / Orange">
+<button onclick="paySub()">J'ai payé - Demander validation</button>
+</div></div>
+<div id="partner" class="card hidden">
+<h2>🤝 Espace Partenaire</h2>
+<input id="pName" placeholder="Nom partenaire"><input id="pPhone" placeholder="Téléphone / Email"><input id="pPass" type="password" placeholder="Mot de passe">
+<button onclick="registerPartner()">Créer compte Partenaire</button>
+<hr><input id="plPhone" placeholder="Téléphone / Email"><input id="plPass" type="password" placeholder="Mot de passe">
+<button onclick="loginPartner()">Entrer Espace Partenaire</button>
+<div id="partnerSpace" class="hidden"><h3>Mon tableau Partenaire</h3><div id="partnerInfo"></div>
+<p>Ton code parrain : <b class="gold" id="myCode"></b></p>
+<p>Abonnements validés : <b class="gold" id="myCount">0</b> / 20</p>
+<p>Commission : <b class="gold" id="myComm">0 FCFA</b></p>
+<p>Prochaine commission dans : <b id="myNext"></b> abonnements</p>
+<h4>Historique de mes filleuls</h4><div id="myFilleuls"></div></div>
+<div id="partnerMsg"></div></div>
+<div id="owner" class="card hidden">
+<h2>👑 Espace Propriétaire - Contrôle Total</h2>
+<div id="ownerLogin"><input id="aUser" placeholder="Identifiant Propriétaire" value="admin"><input id="aPass" type="password" placeholder="Mot de passe" value="admin123"><button onclick="loginOwner()">Entrer - Je suis le Propriétaire</button></div>
+<div id="ownerSpace" class="hidden">
+<div class="row"><div class="item">👥 Membres<br><b class="gold" id="stMembers">0</b></div><div class="item">📝 Offres<br><b class="gold" id="stOffers">0</b></div><div class="item">💰 Revenus<br><b class="gold" id="stRev">0 FCFA</b></div><div class="item">🤝 Commissions<br><b class="gold" id="stComm">0 FCFA</b></div></div>
+<h3>⚙️ Paramètres (tu peux tout modifier)</h3>
+<label>Message de bienvenue</label><textarea id="setWelcome"></textarea>
+<label>Tarif abonnement (FCFA)</label><input id="setPrice" type="number">
+<label>Pays disponibles (séparés par ,)</label><input id="setCountries">
+<button onclick="saveSettings()">Enregistrer mes modifications</button>
+<h3>💳 Paiements à valider</h3><div id="payList"></div>
+<h3>👥 Tous les membres</h3><div id="allMembers"></div>
+<h3>📝 Toutes les offres</h3><div id="allOffers"></div>
+<h3>🤝 Partenaires & Commissions</h3><div id="allPartners"></div>
+</div></div>
+<script>
+let DB=JSON.parse(localStorage.getItem('lalala_v2')||'{}');
+if(!DB.users)DB={users:[],partners:[],offers:[],settings:{welcome:"Bienvenue dans la famille LA LA LA JOB ! Tu es important pour nous. Ici, ta compétence devient ton revenu. Nous croyons en toi, vas plus loin !",price:1800,countries:["Cameroun","Côte d'Ivoire","Sénégal","Gabon","Mali","Bénin","Togo","Congo","RDC","Guinée"]}};
+let cur=null,curP=null;
+function save(){localStorage.setItem('lalala_v2',JSON.stringify(DB));render();}
+function show(id){['home','auth','partner','owner'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function fillCountries(){let h=DB.settings.countries.map(c=>`<option>${c}</option>`).join('');document.getElementById('oCountry').innerHTML=h;document.getElementById('uCountry').innerHTML=h;document.getElementById('setCountries').value=DB.settings.countries.join(', ');document.getElementById('setWelcome').value=DB.settings.welcome;document.getElementById('setPrice').value=DB.settings.price;document.getElementById('welcomeMsg').innerText=DB.settings.welcome;document.getElementById('priceLabel').innerText=DB.settings.price+' FCFA / 12 mois';}
+function register(){let u={name:uName.value,phone:uPhone.value,pass:uPass.value,role:role.value,skills:uSkills.value,country:uCountry.value,parrain:uParrain.value||'',sub:'non-payé',payStatus:'aucun',date:new Date().toLocaleDateString()};if(!u.name||!u.phone||!u.pass)return alert('Remplis tout');DB.users.push(u);save();authMsg.innerHTML='<div class="ok">🎉 '+DB.settings.welcome+'</div>';cur=u;showMy();}
+function login(){let u=DB.users.find(x=>x.phone==lPhone.value&&x.pass==lPass.value);if(!u)return alert('Compte introuvable');cur=u;showMy();}
+function showMy(){if(!cur)return;mySpace.classList.remove('hidden');myInfo.innerHTML=`<b>${cur.name}</b> - ${cur.role} - ${cur.country}<br>Compétences: ${cur.skills}<br>Abonnement: <b>${cur.sub}</b> - Paiement: ${cur.payStatus}`;subBox.innerHTML=cur.sub=='actif'?'<div class="ok">✅ Abonnement actif 12 mois</div>':'<div class="warn">⏳ Abonnement non actif - Paie 1 800 FCFA</div>';}
+function paySub(){if(!cur)return alert('Connecte-toi d’abord');cur.payStatus='en-attente';cur.payMethod=payMethod.value;cur.payPhone=payPhone.value;save();showMy();alert('Demande envoyée ! Le Propriétaire va vérifier.');}
+function registerPartner(){let p={name:pName.value,phone:pPhone.value,pass:pPass.value,code:'LLJ'+Math.floor(1000+Math.random()*9000),count:0};if(!p.name||!p.phone)return alert('Remplis tout');DB.partners.push(p);save();partnerMsg.innerHTML='<div class="ok">Bienvenue Partenaire ! Ton code : '+p.code+'</div>';}
+function loginPartner(){let p=DB.partners.find(x=>x.phone==plPhone.value&&x.pass==plPass.value);if(!p)return alert('Partenaire introuvable');curP=p;partnerSpace.classList.remove('hidden');let fils=DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif');p.count=fils.length;save();myCode.innerText=p.code;myCount.innerText=p.count;myComm.innerText=Math.floor(p.count/20)*7000+' FCFA';myNext.innerText=20-(p.count%20);myFilleuls.innerHTML=fils.map(f=>`<div class="item">${f.name} - ${f.country} - ${f.sub}</div>`).join('')||'Aucun filleul validé';partnerInfo.innerHTML=`<b>${p.name}</b> - ${p.phone}`;}
+function loginOwner(){if(aUser.value=='admin'&&aPass.value=='admin123'){ownerSpace.classList.remove('hidden');renderOwner();}else alert('Accès refusé');}
+function addOffer(){let o={title:oTitle.value,cat:oCat.value,country:oCountry.value,price:oPrice.value,desc:oDesc.value,date:new Date().toLocaleDateString()};if(!o.title)return alert('Titre requis');DB.offers.push(o);save();alert('Offre publiée !');}
+function saveSettings(){DB.settings.welcome=setWelcome.value;DB.settings.price=parseInt(setPrice.value)||1800;DB.settings.countries=setCountries.value.split(',').map(s=>s.trim()).filter(Boolean);save();fillCountries();alert('Modifications enregistrées !');}
+function render(){fillCountries();offersList.innerHTML=DB.offers.map(o=>`<div class="item"><b>${o.title}</b> - ${o.cat} - ${o.country}<br>${o.desc}<br><b class="gold">${o.price} FCFA</b></div>`).join('')||'Aucune offre pour le moment.';}
+function renderOwner(){stMembers.innerText=DB.users.length+DB.partners.length;stOffers.innerText=DB.offers.length;stRev.innerText=DB.users.filter(u=>u.sub=='actif').length*DB.settings.price+' FCFA';stComm.innerText=DB.partners.reduce((a,p)=>a+Math.floor(DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif').length/20)*7000,0)+' FCFA';payList.innerHTML=DB.users.filter(u=>u.payStatus=='en-attente').map(u=>`<div class="item">${u.name} - ${u.payMethod} - ${u.payPhone} <button onclick="validatePay('${u.phone}')">✅ Valider</button></div>`).join('')||'Aucun paiement en attente';allMembers.innerHTML=DB.users.map(u=>`<div class="item">${u.name} - ${u.role} - ${u.country} - ${u.sub} <button class="sec" onclick="delUser('${u.phone}')">Supprimer</button></div>`).join('')||'Aucun membre';allOffers.innerHTML=DB.offers.map((o,i)=>`<div class="item">${o.title} - ${o.country} <button class="sec" onclick="delOffer(${i})">Supprimer</button></div>`).join('')||'Aucune offre';allPartners.innerHTML=DB.partners.map(p=>{let c=DB.users.filter(u=>u.parrain==p.code&&u.sub=='actif').length;return `<div class="item">${p.name} - Code: ${p.code} - Validés: ${c} - Commission: ${Math.floor(c/20)*7000} FCFA</div>`}).join('')||'Aucun partenaire';}
+function validatePay(phone){let u=DB.users.find(x=>x.phone==phone);u.sub='actif';u.payStatus='validé';save();renderOwner();alert('Validé pour '+u.name);}
+function delUser(phone){DB.users=DB.users.filter(x=>x.phone!=phone);save();renderOwner();}
+function delOffer(i){DB.offers.splice(i,1);save();renderOwner();}
+function logout(){cur=null;curP=null;mySpace.classList.add('hidden');partnerSpace.classList.add('hidden');ownerSpace.classList.add('hidden');show('home');}
+render();
+</script></body></html>
