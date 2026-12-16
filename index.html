@@ -18,7 +18,6 @@ button{width:100%;padding:14px;border:none;border-radius:12px;background:#0A1931
 .btn-gold{background:#FFC107;color:#0A1931} .btn-green{background:#25D366;color:#fff} .btn-red{background:#e53935} .btn-outline{background:#fff;color:#0A1931;border:1px solid #0A1931}
 .small{font-size:13px;color:#555;line-height:1.5} .hidden{display:none}
 .badge{display:inline-block;background:#FFC107;color:#0A1931;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-/* DASHBOARDS */
 .dash-head{background:#0A1931;color:#fff;margin:12px;padding:20px;border-radius:20px}
 .dash-head h2{font-size:22px} .dash-head p{font-size:13px;opacity:.9;margin-top:4px}
 .dash-head .hello{color:#FFC107;font-size:13px}
@@ -44,7 +43,6 @@ nav button.active{color:#FFC107}
 <body>
 <header><h1>LA LA LA JOB</h1><p>UN TRAVAIL POUR TOUTE L'AFRIQUE</p><p style="color:#FFC107">Une compétence, une opportunité, un revenu.</p></header>
 
-<!-- ACCUEIL -->
 <div id="screen-home">
 <div class="card"><h2>Bienvenue 👋</h2><p class="small" id="welcomeMsg">Bienvenue dans LA LA LA JOB ! ❤️ Félicitations pour ton inscription ! Ton talent a de la valeur et ton avenir mérite des opportunités. Continue d'avancer, crois en tes capacités.</p>
 <p style="margin-top:12px"><b>Tu es qui ?</b></p>
@@ -57,7 +55,6 @@ nav button.active{color:#FFC107}
 <div class="card"><h2>💰 Abonnement</h2><p><b id="priceLabel">1 800 FCFA</b> / 12 mois</p><p class="small">MTN Mobile Money • Orange Money. Paiement validé uniquement après vérification réelle.</p><button class="btn-gold" onclick="show('screen-sub')">Prendre l'abonnement</button></div>
 </div>
 
-<!-- INSCRIPTION -->
 <div id="screen-register" class="hidden"><div class="card"><h2>📝 Créer un compte</h2>
 <select id="regRole"><option value="chercheur">Chercheur d'emploi</option><option value="recruteur">Recruteur</option><option value="partenaire">Partenaire</option><option value="proprietaire">Propriétaire</option></select>
 <input id="regName" placeholder="Nom complet">
@@ -70,14 +67,12 @@ nav button.active{color:#FFC107}
 <button onclick="register()">Créer mon compte</button>
 <p class="small" id="regMsg"></p><button class="btn-outline" onclick="show('screen-home')">← Retour</button></div></div>
 
-<!-- CONNEXION -->
 <div id="screen-login" class="hidden"><div class="card"><h2>🔐 Connexion</h2>
 <input id="logPhone" placeholder="Téléphone"><input id="logPass" type="password" placeholder="Mot de passe">
 <button onclick="login()">Se connecter</button>
-<p class="small">Compte Propriétaire test : téléphone <b>zeh</b> / mot de passe <b>zeh123</b><br>Compte Admin test : <b>admin</b> / <b>admin123</b></p>
+<p class="small">Compte Propriétaire : téléphone <b>zeh</b> / mot de passe <b>zeh123</b><br>Compte Admin : <b>admin</b> / <b>admin123</b></p>
 <p class="small" id="logMsg"></p><button class="btn-outline" onclick="show('screen-home')">← Retour</button></div></div>
 
-<!-- DASH CHERCHEUR -->
 <div id="dash-chercheur" class="hidden">
 <div class="dash-head"><span class="hello">👋 Bonjour, <b id="cName"></b></span><h2>Mon Espace Chercheur</h2><p>Trouvez un emploi, réalisez vos rêves !</p></div>
 <div class="grid">
@@ -90,7 +85,6 @@ nav button.active{color:#FFC107}
 <div class="card"><h2>🔍 Offres pour toi</h2><div id="cJobs"></div></div>
 </div>
 
-<!-- DASH RECRUTEUR -->
 <div id="dash-recruteur" class="hidden">
 <div class="dash-head"><span class="hello">🏢 Mon Entreprise</span><h2>Bonjour, <span id="rName"></span></h2><p>Recrutez les meilleurs talents</p></div>
 <div class="grid">
@@ -103,7 +97,6 @@ nav button.active{color:#FFC107}
 <div class="card"><h2>Mes annonces / Candidats</h2><div id="rJobs"></div></div>
 </div>
 
-<!-- DASH PARTENAIRE -->
 <div id="dash-partenaire" class="hidden">
 <div class="dash-head"><span class="hello">🤝 Espace Partenaire</span><h2>Bonjour, <span id="pName"></span></h2><p>Parrainez, partagez, gagnez ensemble !</p></div>
 <div class="stat"><span>Mon solde</span><br><b id="pSolde">0 FCFA</b><p class="small" style="color:#fff">Commissions : 7 000 FCFA / 20 abonnements validés</p></div>
@@ -117,7 +110,6 @@ nav button.active{color:#FFC107}
 <div class="card"><h2>Historique commissions</h2><div id="pHist"></div><button class="btn-gold" onclick="show('screen-sub')">Prendre l'abonnement</button></div>
 </div>
 
-<!-- DASH PROPRIETAIRE -->
 <div id="dash-proprietaire" class="hidden">
 <div class="owner-head"><span style="font-size:13px">👑 Espace Propriétaire • Compte Propriétaire</span><h2>Bienvenue, <span id="oName">Zeh Mebenga</span></h2><p>Ensemble, bâtissons un avenir meilleur !</p><p style="color:#fff;font-size:13px;opacity:.9">Gérez votre plateforme, suivez vos revenus et votre communauté en temps réel.</p></div>
 <div class="kpi">
@@ -132,19 +124,14 @@ nav button.active{color:#FFC107}
 <div class="card"><h2>👥 Membres</h2><div id="oUsersList"></div></div>
 </div>
 
-<!-- OFFRES / RECHERCHE -->
 <div id="screen-jobs" class="hidden"><div class="card"><h2>🔍 Rechercher</h2><input id="searchText" placeholder="Rechercher..." oninput="renderJobs()"><select id="searchCountry" onchange="renderJobs()"><option value="">Tous pays</option><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Gabon</option><option>Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Niger</option><option>Liberia</option></select><input id="searchCity" placeholder="Ville" oninput="renderJobs()"></div><div id="jobsList"></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
 
-<!-- MON ESPACE / CANDIDATURES -->
 <div id="screen-my" class="hidden"><div class="card"><h2>👤 Mon espace</h2><div id="myInfo"></div><h3>Mes candidatures</h3><div id="myApps"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
 
-<!-- PUBLIER OFFRE -->
 <div id="screen-publish" class="hidden"><div class="card"><h2>➕ Publier une offre</h2><input id="jobTitle" placeholder="Titre ex: Femme de ménage"><input id="jobCat" placeholder="Catégorie ex: Ménage"><input id="jobPay" placeholder="Rémunération ex: 50 000 FCFA / mois"><input id="jobCity2" placeholder="Ville"><select id="jobCountry2"><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Gabon</option><option>Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Niger</option><option>Liberia</option></select><textarea id="jobDesc" placeholder="Description"></textarea><button onclick="postJob()">Publier</button></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
 
-<!-- ABONNEMENT -->
 <div id="screen-sub" class="hidden"><div class="card"><h2>💰 Abonnement 12 mois</h2><p>Prix : <b id="priceLabel2">1 800 FCFA</b></p><select id="payMethod"><option>MTN Mobile Money</option><option>Orange Money</option></select><input id="payPhone" placeholder="Numéro Mobile Money"><button class="btn-gold" onclick="paySub()">Je demande la validation</button><p class="small">⚠️ Ton paiement restera "En attente" jusqu'à validation par l'admin après vérification MTN / Orange.</p><div id="subHistory"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
 
-<!-- ADMIN -->
 <div id="screen-admin" class="hidden"><div class="card"><h2>🛡️ Admin - Tableau de bord</h2><p class="small" id="adminStats"></p><h3>Membres</h3><div id="adminUsers"></div><h3>Paiements à valider</h3><div id="adminPays"></div><h3>Offres</h3><div id="adminJobs"></div></div><button class="btn-outline" onclick="goDash()">← Mon espace</button></div>
 
 <nav id="bottomNav" class="hidden">
@@ -198,4 +185,6 @@ document.getElementById('priceLabel').textContent=DB.settings.price+' FCFA';docu
 if(!cur) return;
 document.getElementById('cName').textContent=cur.name;document.getElementById('rName').textContent=cur.name;document.getElementById('pName').textContent=cur.name;document.getElementById('oName').textContent=cur.name||'Zeh Mebenga';
 let myApps=DB.apps.filter(a=>a.user==cur.phone);document.getElementById('cApps').textContent=myApps.length+' candidatures';
-document.getElementById('cSuivi').innerHTML=`<p>• Candidatures envoyées : <b>${myApps.length}</b></p><p>• Profil : <b>${cur.skill||'À compléter'}</b></
+document.getElementById('cSuivi').innerHTML=`<p>• Candidatures envoyées : <b>${myApps.length}</b></p><p>• Profil : <b>${cur.skill||'À compléter'}</b></p><p>• Ville : <b>${cur.city||''}, ${cur.country||''}</b></p>`;
+myInfo.innerHTML=`<p><b>${cur.name}</b> (${cur.role})</p><p class="small">${cur.phone||''} • ${cur.city||''}, ${cur.country||''} • Compétences: ${cur.skill||''}</p><p class="small">Mon code parrain: <b>${cur.mycode||''}</b></p>`;
+myApps.inne
